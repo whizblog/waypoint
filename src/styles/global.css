@@ -656,3 +656,172 @@ textarea {
     font-size: 33px;
   }
 }
+
+/* Task-first interface */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+textarea {
+  width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 12px;
+  resize: vertical;
+}
+.task-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.task-bar h1 {
+  font: 650 1.6rem/1.2 system-ui;
+  margin: 0;
+  letter-spacing: -0.04em;
+}
+.task-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.task-tools button,
+.task-action {
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 4px;
+}
+.task-tools label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.task-status {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.task-status:empty {
+  display: none;
+}
+.site-header {
+  padding-block: 16px;
+}
+.site-footer {
+  margin-top: 28px;
+  padding-block: 18px;
+}
+.page-note {
+  font-size: 0.875rem;
+}
+.demo-banner {
+  font-size: 12px;
+  padding-block: 5px;
+}
+@media (max-width: 600px) {
+  .task-bar {
+    align-items: start;
+  }
+  .task-bar h1 {
+    font-size: 1.35rem;
+  }
+  .task-tools {
+    gap: 8px;
+  }
+  .task-tools input {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+@media print {
+  .site-header,
+  .site-footer,
+  .demo-banner,
+  .task-tools,
+  .theme-switch {
+    display: none !important;
+  }
+}
+
+/* Task-first interface */
+.waypoint .container {
+  max-width: none;
+}
+.waypoint-app {
+  padding-top: 0;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+  gap: 0;
+}
+.route-map {
+  border: 0;
+  min-height: 70vh;
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.route-map svg {
+  width: 100%;
+  max-height: 65vh;
+}
+.stop-reader {
+  padding: 25px;
+  border: 1px solid var(--line);
+}
+.visited-stop {
+  display: flex;
+  gap: 10px;
+  margin-block: 20px;
+}
+.stop-panel h2 {
+  font-size: 2rem;
+}
+.map-caption {
+  padding: 15px;
+}
+.waypoint [data-map-stop][data-visited='true'] circle {
+  fill: var(--ink);
+}
+@media (max-width: 850px) {
+  .waypoint-app {
+    grid-template-columns: 1fr;
+  }
+  .route-map {
+    min-height: 0;
+  }
+}
+@media print {
+  .stop-panel[hidden] {
+    display: block !important;
+  }
+  .stop-tabs,
+  .route-progress {
+    display: none;
+  }
+  .waypoint-app {
+    display: block;
+  }
+  .route-map {
+    min-height: 0;
+  }
+  .stop-panel {
+    break-inside: avoid;
+  }
+}

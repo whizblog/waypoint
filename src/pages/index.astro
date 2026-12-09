@@ -12,30 +12,18 @@ const stops = posts.sort((a, b) => a.metadata.order - b.metadata.order),
 ---
 
 <Layout>
-  <section class="waypoint-heading container">
-    <div>
-      <span class="eyebrow">ONE FICTIONAL TOWN / ONE GOOD AFTERNOON</span>
-      <h1>
-        Take the
-        <br />
-        <em>interesting way.</em>
-      </h1>
+  <div class="task-bar container">
+    <h1>Town walk</h1>
+    <div class="task-tools">
+      <span>
+        {stops.length} stops · {total.minutes} min ·{' '}
+        {(total.distance / 1000).toFixed(1)} km
+      </span>
+      <button id="previous-stop">Previous stop</button>
+      <button id="next-stop">Next stop</button>
+      <button id="print-route">Print itinerary</button>
     </div>
-    <div>
-      <p>A small route with room to look around.</p>
-      <div class="route-totals">
-        <span>
-          <strong>{stops.length}</strong> stops
-        </span>
-        <span>
-          <strong>{total.minutes}</strong> minutes walking
-        </span>
-        <span>
-          <strong>{(total.distance / 1000).toFixed(1)}</strong> km
-        </span>
-      </div>
-    </div>
-  </section>
+  </div>
   <section class="waypoint-app container" id="collection">
     <div class="route-map">
       <svg
@@ -125,9 +113,17 @@ const stops = posts.sort((a, b) => a.metadata.order - b.metadata.order),
           <h2>{p.title}</h2>
           <p class="dek">{p.summary}</p>
           <div class="prose" set:html={renderMarkdown(p.content)} />
+          <label class="visited-stop">
+            <input type="checkbox" data-visited={p.slug} /> Visited this stop
+          </label>
           <a href={withBase('/entry/' + p.slug + '/')}>Open stop notes</a>
         </article>
       ))}
     </div>
   </section>
+  <script
+    is:inline
+    type="module"
+    src={withBase('/workspace.js?v=task2')}
+  ></script>
 </Layout>

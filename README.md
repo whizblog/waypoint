@@ -93,3 +93,13 @@ The fictional fixture content demonstrates the rendering model; it is not a real
 ### Structured fields
 
 Content kinds: stop. Required fields by kind: order/x/y/minutes/distance/category. See the original JSON fixtures and lib/model.mjs for the checked contract. Invalid data fails the build instead of silently changing the reader experience.
+
+## Reader workspace
+
+A large schematic map with linked stop notes, cumulative distances, visited markers, and a printed itinerary.
+
+- Map-first route
+- Visited-stop tracking
+- Printable itinerary
+
+Whiz supplies the published Markdown and structured metadata. Reader preferences, notes, and progress are local to this device; exports download files without uploading them. No new API credentials or backend writes are introduced by these controls.
