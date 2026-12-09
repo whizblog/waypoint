@@ -1,0 +1,133 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getPosts, formatDate } from '../lib/content.js';
+import { withBase } from '../lib/paths.js';
+import { renderMarkdown } from '../../lib/markdown.mjs';
+const posts = await getPosts();
+import { routeTotals } from '../../public/logic.js';
+const stops = posts.sort((a, b) => a.metadata.order - b.metadata.order),
+  total = stops.length
+    ? routeTotals(stops.map((p) => p.metadata))
+    : { minutes: 0, distance: 0 };
+---
+
+<Layout>
+  <section class="waypoint-heading container">
+    <div>
+      <span class="eyebrow">ONE FICTIONAL TOWN / ONE GOOD AFTERNOON</span>
+      <h1>
+        Take the
+        <br />
+        <em>interesting way.</em>
+      </h1>
+    </div>
+    <div>
+      <p>A small route with room to look around.</p>
+      <div class="route-totals">
+        <span>
+          <strong>{stops.length}</strong> stops
+        </span>
+        <span>
+          <strong>{total.minutes}</strong> minutes walking
+        </span>
+        <span>
+          <strong>{(total.distance / 1000).toFixed(1)}</strong> km
+        </span>
+      </div>
+    </div>
+  </section>
+  <section class="waypoint-app container" id="collection">
+    <div class="route-map">
+      <svg
+        viewBox="0 0 550 420"
+        role="group"
+        aria-label="Interactive schematic of a fictional town route"
+      >
+        <defs>
+          <pattern
+            id="map-grid"
+            width="25"
+            height="25"
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d="M25 0H0v25"
+              fill="none"
+              stroke="currentColor"
+              stroke-width=".4"
+              opacity=".13"
+            />
+          </pattern>
+        </defs>
+        <rect width="550" height="420" fill="url(#map-grid)" />
+        <path
+          class="map-river"
+          d="M365-20c-30 70-90 100-45 165s20 105 80 140 70 85 45 155"
+          fill="none"
+          stroke-width="42"
+        />
+        <path
+          class="map-street"
+          d="M20 130L250 215 530 195M110 10l70 370M30 350L480 25"
+          fill="none"
+          stroke-width="15"
+        />
+        <polyline
+          class="map-route"
+          points={stops.map((p) => p.metadata.x + ',' + p.metadata.y).join(' ')}
+          fill="none"
+          stroke-width="4"
+        />
+        {stops.map((p) => (
+          <a
+            href={'#' + p.slug}
+            data-map-stop={p.slug}
+            aria-label={'Select stop ' + p.metadata.order + ': ' + p.title}
+          >
+            <circle cx={p.metadata.x} cy={p.metadata.y} r="20" />
+            <text x={p.metadata.x} y={p.metadata.y + 5} text-anchor="middle">
+              {p.metadata.order}
+            </text>
+          </a>
+        ))}
+        <text class="map-label" x="390" y="375" transform="rotate(28 390 375)">
+          THE FICTIONAL RIVER
+        </text>
+        <text class="map-label" x="25" y="400">
+          SCHEMATIC / NOT TO SCALE
+        </text>
+      </svg>
+      <div class="map-caption">
+        <span>Follow the numbered stops.</span>
+        <span>Choose your own pace.</span>
+      </div>
+    </div>
+    <div class="stop-reader">
+      <nav aria-label="Route stops" class="stop-tabs">
+        {stops.map((p) => (
+          <a href={'#' + p.slug} data-stop-link={p.slug}>
+            {p.metadata.order}
+          </a>
+        ))}
+      </nav>
+      <p class="route-progress" id="route-progress" aria-live="polite"></p>
+      {stops.map((p) => (
+        <article
+          class="stop-panel"
+          data-stop-panel={p.slug}
+          data-minutes={p.metadata.minutes}
+          data-distance={p.metadata.distance}
+          id={p.slug}
+        >
+          <span class="eyebrow">
+            {p.metadata.category} / STOP {p.metadata.order}
+          </span>
+          <h2>{p.title}</h2>
+          <p class="dek">{p.summary}</p>
+          <div class="prose" set:html={renderMarkdown(p.content)} />
+          <a href={withBase('/entry/' + p.slug + '/')}>Open stop notes</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</Layout>

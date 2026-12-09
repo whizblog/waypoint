@@ -1,0 +1,112 @@
+[
+  {
+    "slug": "waypoint-station",
+    "title": "The little station",
+    "summary": "Start where the town meets the railway.",
+    "content": "## At this stop\n\nStart where the town meets the railway.\n\n### What to notice\n\nLook for the threshold between moving through a place and staying in it. A route becomes more interesting when it leaves time for both.\n\nThis is an original schematic of a fictional town. Distances and walking times are illustrative rather than navigation advice.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-waypoint"],
+    "metadata": {
+      "starter": "waypoint",
+      "kind": "stop",
+      "order": 1,
+      "x": 75,
+      "y": 85,
+      "minutes": 0,
+      "distance": 0,
+      "category": "Arrival"
+    }
+  },
+  {
+    "slug": "waypoint-arcade",
+    "title": "The covered arcade",
+    "summary": "A sheltered passage with a good view of the street.",
+    "content": "## At this stop\n\nA sheltered passage with a good view of the street.\n\n### What to notice\n\nLook for the threshold between moving through a place and staying in it. A route becomes more interesting when it leaves time for both.\n\nThis is an original schematic of a fictional town. Distances and walking times are illustrative rather than navigation advice.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-waypoint"],
+    "metadata": {
+      "starter": "waypoint",
+      "kind": "stop",
+      "order": 2,
+      "x": 210,
+      "y": 145,
+      "minutes": 6,
+      "distance": 400,
+      "category": "Pause"
+    }
+  },
+  {
+    "slug": "waypoint-garden",
+    "title": "The walled garden",
+    "summary": "A quiet turn behind an ordinary doorway.",
+    "content": "## At this stop\n\nA quiet turn behind an ordinary doorway.\n\n### What to notice\n\nLook for the threshold between moving through a place and staying in it. A route becomes more interesting when it leaves time for both.\n\nThis is an original schematic of a fictional town. Distances and walking times are illustrative rather than navigation advice.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-waypoint"],
+    "metadata": {
+      "starter": "waypoint",
+      "kind": "stop",
+      "order": 3,
+      "x": 375,
+      "y": 100,
+      "minutes": 8,
+      "distance": 550,
+      "category": "Green"
+    }
+  },
+  {
+    "slug": "waypoint-bridge",
+    "title": "The footbridge",
+    "summary": "Cross the fictional river and watch the town from its edge.",
+    "content": "## At this stop\n\nCross the fictional river and watch the town from its edge.\n\n### What to notice\n\nLook for the threshold between moving through a place and staying in it. A route becomes more interesting when it leaves time for both.\n\nThis is an original schematic of a fictional town. Distances and walking times are illustrative rather than navigation advice.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-waypoint"],
+    "metadata": {
+      "starter": "waypoint",
+      "kind": "stop",
+      "order": 4,
+      "x": 455,
+      "y": 265,
+      "minutes": 9,
+      "distance": 600,
+      "category": "View"
+    }
+  },
+  {
+    "slug": "waypoint-square",
+    "title": "The evening square",
+    "summary": "End with a seat and the possibility of staying longer.",
+    "content": "## At this stop\n\nEnd with a seat and the possibility of staying longer.\n\n### What to notice\n\nLook for the threshold between moving through a place and staying in it. A route becomes more interesting when it leaves time for both.\n\nThis is an original schematic of a fictional town. Distances and walking times are illustrative rather than navigation advice.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-waypoint"],
+    "metadata": {
+      "starter": "waypoint",
+      "kind": "stop",
+      "order": 5,
+      "x": 260,
+      "y": 330,
+      "minutes": 7,
+      "distance": 450,
+      "category": "Finish"
+    }
+  }
+]
